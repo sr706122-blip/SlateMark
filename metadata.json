@@ -1,0 +1,6 @@
+{
+  "name": "SlateMark",
+  "description": "A touch-first mobile annotation and sketching board with pen, highlighter, 2D/3D shapes, sticky notes, photo annotation, undo/redo, and PNG export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

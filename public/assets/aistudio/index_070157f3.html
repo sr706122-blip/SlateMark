@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title></title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+    <div id="toolbar">
+        <div id="dragHandle" title="Drag Panel"><i class="fas fa-grip-vertical"></i></div>
+        <div class="toolbar-content" id="toolbarContent">
+            
+            <div class="tool-group">
+                <button class="icon-btn active" id="selectBtn" title="Select Tool (Move, Resize)"><i class="fas fa-mouse-pointer"></i></button>
+                <button class="icon-btn" id="panBtn" title="Pan Mode (Click-through Background)"><i class="fas fa-hand-paper"></i></button>
+            </div>
+            <hr class="divider">
+            
+            <div class="tool-group">
+                <button class="icon-btn has-menu" id="penBtn" title="Pen Tool"><i class="fas fa-pen"></i></button>
+                <button class="icon-btn has-menu" id="highlighterBtn" title="Highlighter" style="color: #f1c40f;"><i class="fas fa-highlighter"></i></button>
+                <button class="icon-btn has-menu" id="shapeBtn" title="Shapes"><i class="fas fa-shapes"></i></button>
+                <button class="icon-btn" id="eraserBtn" title="Eraser (Click to delete)"><i class="fas fa-eraser"></i></button>
+                <button class="icon-btn" id="textBtn" title="Text Tool"><i class="fas fa-font"></i></button>
+                <button class="icon-btn" id="stickyBtn" title="Sticky Note"><i class="fas fa-sticky-note"></i></button>
+                <label class="icon-btn" for="mediaUpload" title="Insert Image"><i class="fas fa-image"></i></label>
+                <input type="file" id="mediaUpload" accept="image/*">
+            </div>
+            <hr class="divider">
+            
+            <div class="tool-group">
+                <button class="icon-btn" id="undoBtn" title="Undo"><i class="fas fa-undo"></i></button>
+                <button class="icon-btn" id="redoBtn" title="Redo"><i class="fas fa-redo"></i></button>
+                <button class="icon-btn" id="deleteBtn" title="Delete Selected" style="color: #ff4757;"><i class="fas fa-trash"></i></button>
+                <button class="icon-btn" id="clearAllBtn" title="Clear Canvas" style="color: #ff4757;"><i class="fas fa-trash-alt"></i></button>
+                <button class="icon-btn" id="closeBtn" title="Exit" style="color: #c0392b;"><i class="fas fa-power-off"></i></button>
+            </div>
+        </div>
+        <button id="minimizeBtn" title="Minimize Toolbar"><i class="fas fa-minus"></i></button>
+    </div>
+
+    <div id="penMenu" class="floating-menu">
+        <h3>Pen Settings</h3>
+        <div class="menu-row"><label>Color:</label><input type="color" id="penColor" value="#00d2ff"></div>
+        <div class="menu-row"><label>Thickness:</label><input type="range" id="penSize" min="1" max="50" value="4"></div>
+    </div>
+    
+    <div id="highlighterMenu" class="floating-menu">
+        <h3>Highlighter Settings</h3>
+        <div class="menu-row"><label>Color:</label><input type="color" id="highlighterColor" value="#f1c40f"></div>
+        <div class="menu-row"><label>Thickness:</label><input type="range" id="highlighterSize" min="10" max="100" value="30"></div>
+    </div>
+
+    <div id="shapeMenu" class="floating-menu">
+        <h3>Shape Settings</h3>
+        <div class="menu-row">
+            <label>Type:</label>
+            <select id="shapeType">
+                <option value="rect">Rectangle</option>
+                <option value="circle">Circle</option>
+                <option value="oval">Oval</option>
+                <option value="triangle">Triangle</option>
+                <option value="line">Line</option>
+                <option value="cube">Cube (3D)</option>
+                <option value="cylinder">Cylinder (3D)</option>
+                <option value="cone">Cone (3D)</option>
+            </select>
+        </div>
+        <div class="menu-row"><label>Border Color:</label><input type="color" id="shapeStrokeColor" value="#00d2ff"></div>
+        <div class="menu-row"><label>Thickness:</label><input type="range" id="shapeSize" min="1" max="50" value="4"></div>
+        <hr style="border: 1px solid var(--border-glass); margin: 2px 0;">
+        <div class="menu-row"><label>Enable Fill:</label><input type="checkbox" id="shapeEnableFill"></div>
+        <div class="menu-row"><label>Fill Color:</label><input type="color" id="shapeFillColor" value="#1abc9c"></div>
+        <button id="insertShapeBtn" class="btn-primary" style="margin-top: 10px;">Insert Shape</button>
+    </div>
+
+    <canvas id="drawingCanvas"></canvas>
+    <div id="customCursor"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

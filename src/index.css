@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --surface-chrome: rgba(26, 34, 41, 0.94);
+  --surface-chrome-solid: #1a2229;
+  --surface-elevated: rgba(34, 44, 53, 0.96);
+  --border-glass: rgba(255, 255, 255, 0.13);
+  --text-main: #f3f6f9;
+  --text-muted: #98a6b3;
+  --accent: #00d2ff;
+  --accent-soft: rgba(0, 210, 255, 0.16);
+  --highlight-yellow: #f1c40f;
+  --danger: #ff4757;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: var(--font-sans);
+  touch-action: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding helpers for notched mobile devices */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Canvas backdrop surfaces */
+.backdrop-paper {
+  background-color: #fbfcfd;
+}
+
+.backdrop-dots {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.18) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+}
+
+.backdrop-grid {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.backdrop-lined {
+  background-color: #fcfcf9;
+  background-image: linear-gradient(to bottom, rgba(59, 130, 246, 0.16) 1px, transparent 1px);
+  background-size: 100% 34px;
+}
+
+.backdrop-dark {
+  background-color: #10161b;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+}
+
+.backdrop-transparent {
+  background-color: #e5e9ee;
+  background-image:
+    linear-gradient(45deg, #d3dae2 25%, transparent 25%),
+    linear-gradient(-45deg, #d3dae2 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d3dae2 75%),
+    linear-gradient(-45deg, transparent 75%, #d3dae2 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Touch-friendly range slider */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid #12181d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid #12181d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+/* Scrollbar hiding for compact horizontal mobile dock */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth compositor-only animations */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-in {
+  animation: sheet-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-in,
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Ensure Fabric.js canvas wrapper stays full-bleed */
+.canvas-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none !important;
+}
+
+/* Click-through background interaction mode */
+.pass-through,
+.pass-through .canvas-container,
+.pass-through canvas {
+  pointer-events: none !important;
+  touch-action: auto !important;
+}

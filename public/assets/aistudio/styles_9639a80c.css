@@ -1,0 +1,83 @@
+:root { 
+    --ui-scale: 1; 
+    --primary: #00d2ff;
+    --bg-glass: rgba(30, 39, 46, 0.95);
+    --border-glass: rgba(255, 255, 255, 0.15);
+    --text-main: #f5f6fa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; user-select: none; }
+body, html { 
+    overflow: hidden; width: 100vw; height: 100vh; 
+    background-color: transparent !important; 
+}
+
+/* Floating Toolbar */
+#toolbar {
+    position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+    background: var(--bg-glass); backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass); border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.2);
+    display: flex; flex-direction: row; min-height: 44px; height: auto; z-index: 2000000;
+    transition: width 0.3s ease;
+}
+
+#dragHandle {
+    display: flex; align-items: center; justify-content: center; color: #7f8fa6; cursor: grab; font-size: 14px; 
+    background: rgba(0,0,0,0.25); flex-shrink: 0; transition: 0.2s; width: 28px; border-radius: 12px 0 0 12px; align-self: stretch;
+}
+#dragHandle:active { cursor: grabbing; }
+#dragHandle:hover { color: #fff; background: rgba(0,0,0,0.4); }
+
+.toolbar-content { 
+    display: flex; gap: 6px; padding: 6px 8px; flex-direction: row; align-items: center; 
+    flex-wrap: wrap; justify-content: center; flex: 1;
+}
+.tool-group { display: flex; gap: 2px; align-items: center; flex-direction: row; position: relative; }
+
+.icon-btn {
+    background: transparent; border: 1px solid transparent; color: var(--text-main); font-size: 15px; cursor: pointer; width: 34px; height: 34px; 
+    border-radius: 8px; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; position: relative;
+    -webkit-app-region: no-drag;
+}
+.icon-btn:hover { background-color: rgba(255, 255, 255, 0.1); }
+.icon-btn.active { background-color: rgba(0, 210, 255, 0.15); border-color: rgba(0, 210, 255, 0.4); color: var(--primary); }
+input[type="file"] { display: none; }
+
+.has-menu::after { content: ''; position: absolute; bottom: 3px; right: 3px; width: 4px; height: 4px; background: rgba(255,255,255,0.4); border-radius: 50%; }
+.icon-btn.active.has-menu::after { background: var(--primary); }
+
+#minimizeBtn { border-radius: 0 12px 12px 0; background: rgba(0,0,0,0.25); width: 28px; border: none; color: #7f8fa6; cursor: pointer; font-size: 12px; transition: 0.2s; -webkit-app-region: no-drag; }
+#minimizeBtn:hover { color: #fff; background: rgba(0,0,0,0.4); }
+.minimized .toolbar-content { display: none !important; }
+
+hr.divider { border: none; border-left: 1px solid var(--border-glass); margin: 0 4px; height: 24px; align-self: center; }
+
+/* Floating Menus */
+.floating-menu {
+    position: absolute; background: var(--bg-glass); backdrop-filter: blur(20px); color: var(--text-main); padding: 18px; 
+    border: 1px solid var(--border-glass); border-radius: 14px; box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    display: flex; flex-direction: column; gap: 14px; z-index: 2001000; min-width: 220px;
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(15px); transition: all 0.2s ease;
+}
+.floating-menu.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.floating-menu h3 { font-size: 13px; margin-bottom: 2px; color: #7f8fa6; padding-bottom: 8px; text-transform: uppercase; border-bottom: 1px solid rgba(127,143,166,0.2); }
+.menu-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; gap: 10px; }
+
+select { background: rgba(0,0,0,0.3); color: white; border: 1px solid var(--border-glass); padding: 6px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+input[type="color"] { border: none; width: 30px; height: 30px; cursor: pointer; border-radius: 8px; background: none; }
+input[type="range"] { width: 100px; cursor: pointer; accent-color: var(--primary); }
+
+.btn-primary { background: var(--primary); border: none; color: #000; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;}
+.btn-primary:hover { opacity: 0.9; }
+
+/* Custom Cursor */
+#customCursor {
+    position: absolute;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 2000000;
+    transform: translate(-50%, -50%);
+    display: none; 
+    will-change: left, top;
+}
